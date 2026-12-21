@@ -1,0 +1,117 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; color:#33251f; font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.035em }
+main { height:100dvh; min-height:360px; overflow:hidden; position:relative; background:radial-gradient(ellipse at 50% 34%,#fff8f1,#ffdfc7) }
+canvas { width:100%; height:100%; touch-action:none; display:block; cursor:grab }
+canvas:focus-visible,button:focus-visible { outline:3px solid #c34e20; outline-offset:-3px }
+main:has(aside:not([hidden])) header { background:linear-gradient(#fff1e6 25%,#fff1e6cf 60%,transparent) }
+header { position:absolute; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:30px 3.5%; background:linear-gradient(#fff2e8eb,transparent); pointer-events:none }
+h1 { display:flex; align-items:center; gap:10px; margin:0; font-size:26px; letter-spacing:-.065em; font-weight:900; -webkit-text-stroke:.02em }
+h1 svg { width:32px }
+button { border:0; color:#49382f; font:inherit; letter-spacing:inherit; font-weight:700; cursor:pointer; background:#faf3ee; display:flex; align-items:center; justify-content:center; transition:background .18s,transform .18s; border-radius:14px; min-height:48px }
+button:hover { background:#f2e6df }
+button:active { transform:scale(.96) }
+button svg,#level svg { width:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+#draw,#route,#explore { background:#ffa970; color:#54240e }
+#draw { pointer-events:auto; height:52px; gap:9px; padding:0 23px; box-shadow:0 4px 12px #d65f2428; font-size:17px }
+#draw:hover,#route:hover,#explore:hover { background:#ff9857 }
+#draw:disabled { cursor:wait; background:#ffba8c }
+.controls,#level,#status { position:absolute; display:flex; align-items:center; background:white; box-shadow:0 3px 16px #763a1f12,0 1px 3px #763a1f0a }
+.controls { bottom:46px; right:3.5%; border-radius:16px; flex-direction:column; overflow:hidden }
+.controls button { width:48px; background:white; font-size:24px; font-weight:400; border-radius:0 }
+.controls button:hover { background:#faf3ee }
+.controls button+button { border-top:1px solid #faf3ee }
+#level { left:3.5%; bottom:46px; padding:11px 15px; gap:8px; font-size:14px; font-weight:700; border-radius:13px; color:#645249 }
+#level svg { color:#c34e20; width:19px }
+#status { bottom:40px; left:50%; transform:translateX(-50%); border-radius:50px; padding:14px 23px; white-space:nowrap; background:#49382fef; color:white; font-size:15px; font-weight:600; pointer-events:none }
+.source { position:absolute; bottom:16px; left:3.5%; color:#947666; font-size:11px; text-decoration:none }
+aside,dialog { position:absolute; padding:26px; border:0; border-radius:26px; width:min(350px,94%); background:white; color:inherit; box-shadow:0 10px 50px #6930161f; max-height:75%; overflow:auto }
+aside { right:8%; top:50%; transform:translateY(-50%) }
+.close { position:absolute; top:10px; right:10px; width:38px; min-height:38px; font-size:24px; font-weight:400; color:#99887e; background:transparent }
+small { color:#c34e20; font-weight:700; display:block; padding-right:20px }
+h2 { margin:6px 0 16px; font-size:25px; letter-spacing:-.055em }
+p { line-height:1.6; word-break:keep-all; color:#645249; margin:8px 0 16px }
+.mission { padding:18px; background:#fff6ef; border-radius:16px; margin-bottom:16px }
+strong { color:#a83e16; font-size:14px }
+.mission p { margin-bottom:0; font-weight:600; color:#49382f }
+section button,#choices button { width:100%; margin-top:8px }
+#nearby button { background:#fff9f5; justify-content:space-between; padding:0 15px; font-size:15px }
+#nearby button:after { content:'›'; font-size:22px; color:#99887e }
+#nearby button:hover { background:#ffe9d8 }
+#explore { margin-top:16px }
+dialog::backdrop { background:#33251f66 }
+label { display:block; margin-top:16px; font-size:14px }
+input { accent-color:#c34e20 }
+@media(max-width:850px) {
+ header { padding:18px 16px }
+ h1 { font-size:20px; gap:5px }
+ h1 svg { width:24px }
+ #draw { min-height:42px; height:42px; font-size:14px; padding:0 13px; gap:6px }
+ #draw svg { width:18px }
+ #level { left:16px; bottom:94px; font-size:12px; padding:9px 12px }
+ .controls { right:16px; bottom:94px }
+ .controls button { width:40px; min-height:40px }
+ #status { bottom:36px; font-size:13px; padding:12px 17px }
+ .source { bottom:8px; font-size:9px }
+ aside { top:auto; bottom:12px; right:50%; transform:translateX(50%); padding:20px; width:min(440px,94%); max-height:45% }
+ aside h2 { margin-bottom:10px; font-size:21px }
+ .mission { padding:12px; margin-bottom:6px }
+ section button { min-height:42px; font-size:14px }
+ main:has(aside:not([hidden])) .controls { bottom:49% }
+ main:has(aside:not([hidden])) #level { display:none }
+}
+@media(max-height:550px) {
+ header { padding:10px }
+ #status { display:none }
+ #level { bottom:22px; left:64px }
+ aside { top:65px; bottom:auto; max-height:calc(100% - 72px); right:12px; width:42%; transform:none }
+ .controls { left:10px; right:auto; bottom:32px !important }
+}
+.source a { color:inherit; text-decoration:none }
+#directory { width:min(94%,460px); max-height:85dvh }
+#directory input { font:inherit; padding:10px; background:#faf3ee; border:none; border-radius:10px; color:#49382f }
+#directory label { display:flex; align-items:center; justify-content:space-between }
+#search,#more { width:100% }
+#matches button { display:block; text-align:left; width:100%; padding:12px; margin:4px 0; background:white; line-height:1.5 }
+#matches button:hover,#level:hover { background:#ffebdc }
+#matches small,#nearby small { font-weight:500; margin-top:3px; color:#796257; font-size:13px; padding:0 }
+#summary,#detail { font-size:15px; white-space:pre-line }
+#nearby button { text-align:left; padding:10px 14px; line-height:1.45 }
+#nearby button:disabled { opacity:.65; cursor:default }
+.note,#visit,#record,#restriction { font-size:13px; overflow-wrap:anywhere }
+#visit { white-space:pre-line; margin:6px 0 }
+#record,#restriction { display:inline-block; color:#a83e16; text-decoration:none }
+#transport:not([hidden]) { display:block; margin-bottom:8px; color:#a83e16; font-size:14px; font-weight:600; text-decoration:none }
+#town { color:#a83e16; background:white }
+#level:disabled { opacity:.65 }
+.actions { display:flex; align-items:center; gap:10px; pointer-events:auto }
+#filter { background:white; height:52px; padding:0 16px; gap:7px; box-shadow:0 2px 12px #763a1f12 }
+#filter.active,#seasonChoices button[aria-pressed=true] { background:#ffe3cf; color:#983911; box-shadow:inset 0 0 0 1.5px #c34e20 }
+#seasonDialog { width:min(390px,94%) }
+#seasonChoices { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin:22px 0 }
+#seasonChoices button { font-size:15px; min-height:42px; border-radius:12px; padding:0 }
+#seasonDialog label { display:flex; justify-content:space-between; align-items:center }
+#filterDate { font:inherit; color:#49382f; border:0; border-radius:10px; background:#faf3ee; padding:10px }
+#seasonHint { margin:14px 0 20px }
+#applySeason { width:100%; background:#ffa970; color:#54240e }
+#applySeason:disabled { background:#c7b4a9 }
+@media(max-width:850px) {
+ .actions { gap:6px }
+ #filter { height:42px; min-height:42px; padding:0 10px; font-size:14px }
+ #filter svg { width:18px }
+}
+@media(max-width:440px) {
+ #filter:not(.active) span,#filter.active svg { display:none }
+ #filter { min-width:42px }
+ #draw { padding:0 10px }
+}
+@media(max-width:355px) {
+ h1 { font-size:17px }
+ #draw svg { display:none }
+ header { padding-inline:10px }
+}
+
+#missionSource { display:inline-block; font-size:13px; color:#a83e16; margin-top:10px }
+
+#sound[aria-pressed=true] { color:#bd491b }
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves { display:none }
